@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --card-hover-title-color: #636680;
+    --page-icon-bg: rgb(252, 231, 243);
+    /* Light pink background */
+    --page-icon-text: rgb(219, 39, 119);
+    /* Deep pink text */
+
+    /* Updated to requested color */
+  }
+
+  html, body, button, input, select, textarea {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen text-slate-900;
+    background: linear-gradient(to bottom,
+        rgb(214, 229, 245),
+        rgb(184, 201, 213),
+        rgb(124, 159, 186));
+    background-attachment: fixed;
+  }
+
+  /* Custom Scrollbar for Sidebar ONLY */
+  aside::-webkit-scrollbar {
+    width: 6px;
+    height: 100%;
+  }
+
+  aside::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-radius: 0;
+  }
+
+  aside::-webkit-scrollbar-thumb {
+    background: #888888;
+    border-radius: 10px;
+    border: 1px solid #ffffff;
+  }
+
+  aside::-webkit-scrollbar-thumb:hover {
+    background: #555555;
+  }
+
+  /* Scrollbar single buttons (arrows) */
+  aside::-webkit-scrollbar-button:single-button {
+    background-color: #ffffff;
+    display: block;
+    height: 12px;
+    width: 6px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  aside::-webkit-scrollbar-button:single-button:vertical:decrement {
+    background-image: url('data:image/svg+xml;utf8,<svg width="8" height="8" viewBox="0 0 10 10" fill="%23888888" xmlns="http://www.w3.org/2000/svg"><path d="M5 2L9 8H1L5 2Z"/></svg>');
+  }
+
+  aside::-webkit-scrollbar-button:single-button:vertical:increment {
+    background-image: url('data:image/svg+xml;utf8,<svg width="8" height="8" viewBox="0 0 10 10" fill="%23888888" xmlns="http://www.w3.org/2000/svg"><path d="M5 8L1 2H9L5 8Z"/></svg>');
+  }
+
+  /* ===== SIDEBAR SCROLLBAR (MATCH IMAGE) ===== */
+  aside::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  aside::-webkit-scrollbar-track {
+    background: #e5e7eb;
+    /* light grey */
+    border-radius: 10px;
+  }
+
+  aside::-webkit-scrollbar-thumb {
+    background: #6b7280;
+    /* dark grey */
+    border-radius: 10px;
+  }
+
+  aside::-webkit-scrollbar-thumb:hover {
+    background: #4b5563;
+  }
+
+  /* Firefox */
+  aside {
+    scrollbar-width: thin;
+    scrollbar-color: #6b7280 #e5e7eb;
+  }
+}
+
+@layer utilities {
+  .animate-bounce-slow {
+    animation: bounce-slow 2s infinite;
+  }
+
+  @keyframes bounce-slow {
+
+    0%,
+    100% {
+      transform: translateY(-5%) rotate(-10deg);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+
+    50% {
+      transform: translateY(0) rotate(10deg);
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+}

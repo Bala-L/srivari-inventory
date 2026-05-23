@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .form-grid {
+    @apply grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-4;
+  }
+
+  .form-grid > * {
+    min-width: 0;
+  }
+
+  .field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .field span {
+    @apply text-sm font-semibold text-slate-700;
+  }
+
+  input,
+  textarea {
+    @apply bg-white border border-slate-200 text-slate-800 rounded-[14px] px-4 py-3 transition focus:outline-none focus:ring-2 focus:ring-[#9b6bff]/40 focus:border-[#9b6bff] shadow-[0_6px_18px_rgba(31,48,68,0.07)];
+  }
+
+  /* Unified dropdown styling to match reference */
+  select {
+    width: 100%;
+    display: block;
+    background-color: #f7f9fd;
+    border: 1px solid #d6e1f6;
+    color: #8d97ad;
+    border-radius: 14px;
+    padding: 12px 44px 12px 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 26px rgba(103, 132, 180, 0.16);
+    transition: all 0.2s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    background-image:
+      linear-gradient(45deg, transparent 50%, #9ca9c7 50%),
+      linear-gradient(135deg, #9ca9c7 50%, transparent 50%),
+      linear-gradient(to right, #9ca9c7, #9ca9c7);
+    background-position:
+      calc(100% - 26px) calc(50% - 4px),
+      calc(100% - 18px) calc(50% - 4px),
+      calc(100% - 22px) 50%;
+    background-size: 7px 7px, 7px 7px, 1px 16px;
+    background-repeat: no-repeat;
+  }
+
+  select:hover {
+    background-color: #f1f4fb;
+    border-color: #c5d4f2;
+    box-shadow: 0 12px 28px rgba(103, 132, 180, 0.2);
+  }
+
+  select:focus {
+    outline: none;
+    border-color: #a8c0f5;
+    box-shadow: 0 12px 24px rgba(96, 130, 196, 0.25), 0 0 0 3px rgba(168, 192, 245, 0.35);
+  }
+
+  select:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  select::-ms-expand {
+    display: none;
+  }
+
+  select option {
+    color: #1f2937;
+    background-color: #ffffff;
+  }
+
+  select option:checked {
+    background-color: #e6f1ff;
+    font-weight: 600;
+  }
+
+  .select-error {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+  }
+
+  .select-error:focus {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+  }
+
+  textarea {
+    @apply resize-y min-h-[110px];
+  }
+
+  .actions {
+    @apply col-span-full flex justify-end gap-2;
+  }
+
+  button {
+    @apply border-none cursor-pointer font-medium rounded-xl px-4 py-3 transition;
+  }
+
+  .primary {
+    @apply bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-[0_10px_30px_rgba(255,95,159,0.25)];
+  }
+
+  .primary:hover {
+    @apply -translate-y-px;
+  }
+
+  .ghost {
+    @apply bg-slate-100 text-slate-600 border border-slate-200;
+  }
+
+  .panel {
+    @apply bg-white/95 border border-white/60 shadow-[0_16px_40px_rgba(46,90,140,0.16)] rounded-[24px] p-4 md:p-6 backdrop-blur-sm;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between gap-3 mb-4;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400;
+  }
+
+  .table-card {
+    @apply border border-slate-200 rounded-xl overflow-hidden;
+  }
+
+  .table-scroll {
+    @apply w-full overflow-auto;
+  }
+
+  table {
+    @apply w-full border-collapse min-w-[720px];
+  }
+
+  th,
+  td {
+    @apply px-3 py-2 text-left;
+  }
+
+  th {
+    @apply bg-slate-50 font-semibold tracking-wide;
+  }
+
+  td {
+    @apply border-t border-slate-200 text-slate-600;
+  }
+
+  .desktop-shell {
+    @apply min-h-screen md:grid md:grid-cols-[320px_1fr];
+  }
+
+  .desktop-sidebar {
+    @apply md:ml-[15px] md:sticky md:top-5 md:h-[calc(100vh-40px)] md:w-[260px];
+  }
+
+  .desktop-main {
+    @apply w-full max-w-[1250px] mx-auto pb-10 px-4 md:px-6;
+  }
+
+  .desktop-topbar {
+    @apply flex flex-col gap-4 py-4 mb-2 md:flex-row md:items-center md:justify-between md:py-6;
+  }
+
+  .desktop-search {
+    @apply w-full md:w-[420px];
+  }
+
+  .page-header {
+    @apply mb-6 flex flex-col gap-4 md:mb-8 md:flex-row md:items-center md:justify-between;
+  }
+
+  .page-header-main {
+    @apply flex items-start gap-3 md:items-center md:gap-4;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold text-slate-900 m-0 md:text-3xl;
+  }
+
+  .page-intro {
+    @apply mt-1 text-sm text-slate-500 md:text-base;
+  }
+}

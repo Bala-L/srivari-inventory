@@ -1,0 +1,247 @@
+/* Stock Level page — styled similar to the provided mock */
+
+:root {
+  --panel: #ffffff;
+  --border: #e5e7eb;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --pill: #eef2ff;
+  --pill-text: #4338ca;
+  --danger: #dc2626;
+  --warning: #f59e0b;
+  --success: #16a34a;
+}
+
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.chip {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #eef2ff;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: #4338ca;
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.12);
+}
+
+.eyebrow {
+  margin: 0;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.page-header h1 {
+  margin: 4px 0 6px;
+  font-size: 30px;
+  letter-spacing: 0.2px;
+}
+
+.subhead {
+  margin: 0;
+  color: var(--muted);
+}
+
+.surface {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+}
+
+.form-section {
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.surface-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.surface-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.surface+.surface {
+  margin-top: 6px;
+}
+
+.status-pill {
+  background: var(--pill);
+  color: var(--pill-text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field span {
+  font-weight: 600;
+  color: #4b5563;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  font-size: 14px;
+  color: var(--text);
+  transition: border 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  height: 48px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #a855f7;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+}
+
+select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #4338ca 50%),
+    linear-gradient(135deg, #4338ca 50%, transparent 50%),
+    linear-gradient(to right, transparent, transparent);
+  background-position: calc(100% - 24px) center, calc(100% - 18px) center,
+    calc(100% - 2.4em) 50%;
+  background-size: 8px 8px, 8px 8px, 1px 60%;
+  background-repeat: no-repeat;
+}
+
+.remarks {
+  margin-top: 8px;
+}
+
+.save-btn {
+  margin-top: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 18px;
+  padding: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, #f472b6, #a855f7, #6366f1);
+  box-shadow: 0 18px 40px rgba(99, 102, 241, 0.35);
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: transform 0.08s ease, box-shadow 0.12s ease;
+}
+
+.save-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 22px 46px rgba(99, 102, 241, 0.4);
+}
+
+.table-card {
+  padding: 18px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  background: #f8fafc;
+}
+
+td {
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.center {
+  text-align: center;
+}
+
+.status-low {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.status-over {
+  color: var(--warning);
+  font-weight: 700;
+}
+
+.status-normal {
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* ===== Sidebar Scrollbar Styling ===== */
+aside::-webkit-scrollbar {
+  width: 6px;
+}
+
+aside::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+aside::-webkit-scrollbar-thumb {
+  background-color: black;
+  /* 👈 black scrollbar */
+  border-radius: 10px;
+}
+
+aside::-webkit-scrollbar-thumb:hover {
+  background-color: #333;
+}
+
+/* Firefox support */
+aside {
+  scrollbar-width: thin;
+  scrollbar-color: black transparent;
+}
